@@ -6,9 +6,7 @@ El robot guía al usuario a través de historias, juegos de repetición y activi
 
 ## Demo
 
-Puedes ver una demostración del sistema aquí:
-
-[Demo del proyecto](assets/demo.mp4)
+[![Demo del proyecto](assets/thumbnail.png)](assets/demo.mp4)
 
 ---
 
