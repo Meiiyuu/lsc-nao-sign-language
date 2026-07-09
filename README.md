@@ -10,13 +10,13 @@ El robot guía al usuario a través de historias, juegos de repetición y activi
  Leap Motion Controller
         │  (frames de la mano: posición, orientación, dedos)
         ▼
- lsc_clasificador_2b.py  (Python 3)
+ lsc_classifier.py  (Python 3)
    - extrae 26 features/mano (52 para dos manos)
    - detecta inicio/fin del gesto (Algoritmo 1 del paper)
    - clasifica con la BRNN entrenada (modelo del bloque activo)
         │  TCP  "GESTO:<seña>"
         ▼
- comunicacion_robot_auto.py  (Python 2 + NAOqi)
+ robot_communication.py  (Python 2 + NAOqi)
    - recibe el gesto por TCP
    - lo publica en ALMemory como evento "VSCode/Gesto"
         │  ALMemory
@@ -43,13 +43,12 @@ lsc-nao-sign-language/
 │   └── paper.ipynb                  # extracción de features, entrenamiento y evaluación de la BRNN
 │
 ├── leap_motion/
-│   └── lsc_clasificador_2b.py       # clasificación en vivo + envío de gestos por TCP
+│   └── lsc_classifier.py       # clasificación en vivo + envío de gestos por TCP
 │
 ├── robot/
-│   ├── comunicacion_robot_auto.py   # puente TCP <-> ALMemory del NAO
+│   ├── robot_communication.py   # puente TCP <-> ALMemory del NAO
 │   └── choreographe/
-│       ├── choreographe_boxes.ipynb # documentación de los Python Box embebidos en el proyecto
-│       └── proyecto_choregraphe/    # proyecto .pml/.xar exportado de Choregraphe (ambas versiones)
+│       └── Final/    # proyecto .pml exportado de Choregraphe
 │
 ├── models/                          # modelos entrenados por bloque
 │   ├── modelo_brnn_b1.pth
@@ -81,42 +80,38 @@ Cada versión de la actividad en Choregraphe usa dos de estos bloques:
 Este proyecto usa **dos entornos distintos** porque NAOqi solo soporta Python 2.7:
 
 **Entorno 1 — Entrenamiento y clasificación en vivo (Python 3.8+)**
-Usado por `notebooks/paper.ipynb` y `leap_motion/lsc_clasificador_2b.py`.
+Usado por `notebooks/paper.ipynb` y `leap_motion/lsc_classifier.py`.
 Instalar con:
 ```bash
 pip install -r requirements_lsc.txt
 ```
-Además necesitas el SDK de Ultraleap/Leap Motion (Gemini) instalado y corriendo, y el dispositivo Leap Motion conectado.
+Además necesita el SDK de Ultraleap/Leap Motion (Gemini) instalado y corriendo, y el dispositivo Leap Motion conectado.
 
 **Entorno 2 — Comunicación con el robot (Python 2.7 + NAOqi)**
-Usado por `robot/comunicacion_robot_auto.py`.
+Usado por `robot/robot_communication.py`.
 Requiere el SDK de NAOqi (`naoqi`), que es propietario de SoftBank Robotics/Aldebaran y se descarga con licencia académica desde su portal de desarrolladores. No se incluye en este repositorio.
 
 ## Cómo ejecutar el sistema completo
 
 1. **Entrenar (o cargar) los modelos**: corre `notebooks/paper.ipynb` por cada bloque (`b1`–`b4`), cambiando `ACTIVE_BLOCK`. Esto genera `modelo_brnn_bX.pth` y `scaler_bX.pkl` en `models/`.
-2. **Cargar el proyecto en Choregraphe** desde `robot/choreographe/proyecto_choregraphe/` y conectarlo al NAO (o al simulador).
+2. **Cargar el proyecto en Choregraphe** desde `robot/choreographe/Final/` y conectarlo al NAO (o al simulador).
 3. **Correr el puente TCP↔ALMemory** en la PC conectada al robot:
    ```bash
-   python comunicacion_robot_auto.py
+   python robot_communication.py
    ```
-   (ajusta `IP_ROBOT` a la IP de tu NAO)
+   (ajustar `IP_ROBOT` al IP del NAO)
 4. **Correr el clasificador en vivo** con el Leap Motion conectado:
    ```bash
-   python lsc_clasificador_2b.py
+   python lsc_classifier.py
    ```
-   Selecciona la versión (1 o 2) cuando se te pida.
+   Selecciona la versión (1 o 2) cuando se pida.
 5. Iniciar la actividad desde Choregraphe en el NAO.
 
 ## Datos y modelos
 
-- Los **datos crudos de captura** (secuencias de los participantes) no están en este repositorio porque incluyen identificadores personales. Ver `data/README.md` para el formato y cómo recolectar tus propios datos con la celda de captura de `paper.ipynb`.
+- Los **datos crudos de captura** (secuencias de los participantes) no están en este repositorio. Ver `data/README.md` para el formato y cómo recolectar los datos con la celda de captura de `paper.ipynb`
 - Los **modelos entrenados** (`models/*.pth`, `models/*.pkl`) sí están incluidos para poder correr el clasificador en vivo sin reentrenar.
-
-## Licencia
-
-[Por definir — MIT/CC BY-NC, según corresponda]
 
 ## Autoría
 
-Proyecto desarrollado por [tu nombre], Universidad del Rosario.
+Proyecto desarrollado por Sofia Ochoa Gutierrez, Universidad del Rosario.
