@@ -1,0 +1,12 @@
+# Entorno Python 3.8+ — usado por notebooks/paper.ipynb y leap_motion/lsc_classifier.py
+# El paquete "leap" requiere el SDK de Ultraleap (Gemini) instalado en el sistema,
+# no solo el paquete de PyPI. Instala primero el SDK desde:
+# https://www.ultraleap.com/tracking-software/
+
+numpy
+scikit-learn
+matplotlib
+seaborn
+torch
+keyboard
+leap
