@@ -4,6 +4,14 @@ Sistema que combina un Leap Motion Controller, una red neuronal recurrente bidir
 
 El robot guía al usuario a través de historias, juegos de repetición y actividades contrarreloj. El usuario hace la seña frente al Leap Motion, el sistema la clasifica en vivo y el NAO reacciona según si la seña fue correcta o no.
 
+## Demo
+
+Puedes ver una demostración del sistema aquí:
+
+[Demo del proyecto](assets/demo.mp4)
+
+---
+
 ## Arquitectura del pipeline
 
 ```
