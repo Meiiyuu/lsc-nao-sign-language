@@ -35,38 +35,6 @@ El robot guía al usuario a través de historias, juegos de repetición y activi
 El modelo de clasificación está basado en:
 > Yang, Chen & Zhu. *Dynamic Hand Gesture Recognition Based on a Leap Motion Controller and Two-Layer Bidirectional Recurrent Neural Network*. Sensors, 20(2106), 2020.
 
-## Estructura del repositorio
-
-```
-lsc-nao-sign-language/
-│
-├── README.md
-├── LICENSE
-├── .gitignore
-├── requirements_lsc.txt
-│
-├── notebooks/
-│   └── paper.ipynb                  # extracción de features, entrenamiento y evaluación de la BRNN
-│
-├── leap_motion/
-│   └── lsc_classifier.py       # clasificación en vivo + envío de gestos por TCP
-│
-├── robot/
-│   ├── robot_communication.py   # puente TCP <-> ALMemory del NAO
-│   └── choreographe/
-│       └── Final/    # proyecto .pml exportado de Choregraphe
-│
-├── models/                          # modelos entrenados por bloque
-│   ├── modelo_brnn_b1.pth
-│   ├── scaler_b1.pkl
-│   ├── modelo_brnn_b2.pth
-│   ├── scaler_b2.pkl
-│   └── ...
-│
-└── data/
-    └── README.md                    # describe el formato de los datos, no los datos crudos
-```
-
 ## Las 10 señas
 
 | Bloque | Señas |
